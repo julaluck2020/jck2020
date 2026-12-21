@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)https://chaimath2514.github.io/Factoring-Polynomials/ -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง การแยกตัวประกอบของพหุนาม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง การแยกตัวประกอบของพหุนาม จุฬาลักษณ์_files/css2" rel="stylesheet">
+<script src="./เครื่องมือสร้างใบงานคณิตศาสตร์ เรื่อง การแยกตัวประกอบของพหุนาม จุฬาลักษณ์_files/html2canvas.min.js.download"></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --dark: #3730a3;
+  --secondary: #ec4899;
+  --accent: #f59e0b;
+  --green: #059669;
+  --green-bg: #ecfdf5;
+  --paper1: #eef2ff;
+  --paper2: #fdf2f8;
+  --border: #c7d2fe;
+  --card: #e2e8f0;
+  --ink: #1e293b;
+  --muted: #64748b;
+}
+[data-theme="2"] {
+  --primary: #0284c7;
+  --dark: #075985;
+  --secondary: #38bdf8;
+  --accent: #0ea5e9;
+  --paper1: #f0f9ff;
+  --paper2: #e0f2fe;
+  --border: #bae6fd;
+  --card: #dbeafe;
+}
+[data-theme="3"] {
+  --primary: #059669;
+  --dark: #065f46;
+  --secondary: #34d399;
+  --accent: #d97706;
+  --paper1: #ecfdf5;
+  --paper2: #f0fdf4;
+  --border: #a7f3d0;
+  --card: #d1fae5;
+}
+[data-theme="4"] {
+  --primary: #ea580c;
+  --dark: #9a3412;
+  --secondary: #fb923c;
+  --accent: #eab308;
+  --paper1: #fff7ed;
+  --paper2: #fefce8;
+  --border: #fed7aa;
+  --card: #ffedd5;
+}
+[data-theme="5"] {
+  --primary: #334155;
+  --dark: #0f172a;
+  --secondary: #64748b;
+  --accent: #475569;
+  --paper1: #f8fafc;
+  --paper2: #f1f5f9;
+  --border: #cbd5e1;
+  --card: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: radial-gradient(circle at top left, #e0e7ff 0%, #f8fafc 45%, #fce7f3 100%);
+  min-height: 100vh;
+  font-family: 'Kanit', sans-serif;
+  color: var(--ink);
+}
+
+.app {
+  max-width: 1440px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Control Panel */
+.panel {
+  position: sticky;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.12);
+  padding: 24px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--paper1);
+  color: var(--dark);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.panel h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 18px;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  margin: 14px 0;
+}
+
+.field { margin: 12px 0; }
+.field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #334155;
+}
+
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 11px;
+  font: 400 14px 'Kanit', sans-serif;
+  background: #ffffff;
+  color: #1e293b;
+  transition: all 0.2s ease;
+}
+
+.field select:focus,
+.field input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+/* Theme Selector */
+.theme-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+.theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 7px 4px;
+  background: white;
+  cursor: pointer;
+  font: 400 11.5px 'Kanit', sans-serif;
+  color: #475569;
+  transition: all 0.15s ease;
+}
+.theme-btn .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.6);
+}
+.theme-btn.active {
+  border-color: var(--primary);
+  background: var(--paper1);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 12px;
+  color: white;
+  font: 500 14px 'Kanit', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.2);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-full { grid-column: 1 / -1; }
+.generate { background: linear-gradient(135deg, var(--primary), var(--dark)); }
+.answers { background: linear-gradient(135deg, #10b981, #059669); }
+.print { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+.jpg { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+
+.note {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Preview Area */
+.preview {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+  padding: 20px 24px 30px;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.preview-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-pill {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* A4 Sheet Styling */
+.sheet {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 28px;
+  padding: 34px 38px 28px;
+  min-height: 1120px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.sheet:not(:first-child) {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Decorative Top Banner */
+.sheet-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--paper1) 0%, #ffffff 52%, var(--paper2) 100%);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.sheet-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--primary) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.banner-left { position: relative; z-index: 1; }
+.subject-tag {
+  display: inline-block;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.sheet-banner h1 {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.25;
+}
+.sheet-subtitle {
+  font-size: 13.5px;
+  color: #475569;
+  margin: 3px 0 0;
+}
+
+.banner-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.set-badge {
+  background: #ffffff;
+  border: 1.5px solid var(--primary);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 11px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.level-badge {
+  font-size: 11.5px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* Student Info Box */
+.student-bar {
+  display: grid;
+  grid-template-columns: 2.1fr 1.1fr 0.9fr;
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+.info-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: #334155;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.info-box strong {
+  color: var(--dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dotted-line {
+  flex: 1;
+  border-bottom: 1.5px dotted #94a3b8;
+  height: 16px;
+}
+.score-box {
+  background: var(--paper1);
+  border: 1.5px solid var(--border);
+  justify-content: center;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Instruction Callout */
+.instruction {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--primary);
+  padding: 9px 14px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  color: #334155;
+  margin-bottom: 16px;
+}
+.instruction-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--paper1);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Questions Grid */
+.questions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+  flex: 1;
+  align-content: start;
+}
+
+.q {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1.5px solid var(--card);
+  border-radius: 14px;
+  padding: 11px 14px;
+  min-height: 82px;
+  break-inside: avoid;
+}
+.q-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.num {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px -2px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.expr {
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+.expr sup, .blank sup, .work-line sup, .formula-hint sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Answer / Workspace Area */
+.q-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #e2e8f0;
+}
+.ans-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.blank {
+  min-width: 155px;
+  height: 25px;
+  border-bottom: 1.5px dotted #94a3b8;
+  text-align: center;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--green);
+  padding: 0 10px;
+}
+
+/* Show-Work Mode */
+.questions.work-mode .q {
+  min-height: 128px;
+}
+.work-lines {
+  display: none;
+  margin-top: 8px;
+}
+.questions.work-mode .work-lines {
+  display: block;
+}
+.work-line {
+  min-height: 24px;
+  border-bottom: 1px dashed #cbd5e1;
+  font-family: 'Sarabun', 'Kanit', sans-serif;
+  font-size: 13px;
+  color: #047857;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+
+/* Revealed Answer State */
+.show-answers .blank {
+  border-bottom: 0;
+  background: var(--green-bg);
+  border: 1px solid #a7f3d0;
+  border-radius: 7px;
+  height: auto;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer */
+.sheet-footer {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+.formula-hint {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 3px 10px;
+  border-radius: 6px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.saving {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  body { padding: 14px; }
+  .app { grid-template-columns: 1fr; }
+  .panel { position: static; }
+  .sheet { padding: 24px 20px; min-height: 0; }
+}
+@media (max-width: 600px) {
+  .sheet-banner { flex-direction: column; align-items: flex-start; }
+  .banner-right { align-items: flex-start; flex-direction: row; }
+  .student-bar { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr; }
+  .sheet-footer { flex-direction: column; align-items: flex-start; }
+}
+@media print {
+  body { padding: 0; background: #ffffff; }
+  .app { display: block; max-width: none; }
+  .panel, .preview-head { display: none !important; }
+  .preview { padding: 0; border: 0; box-shadow: none; background: #ffffff; border-radius: 0; }
+  .sheet {
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+    min-height: 278mm;
+    padding: 8mm 10mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .q { break-inside: avoid; }
+  @page { size: A4; margin: 6mm; }
+}
+</style>
+</head>
+<body data-theme="1">
+
+<div class="app">
+  <aside class="panel">
+    <div class="brand-badge">✦ Math Phanom Worksheet</div>
+    <h1>ใบงานแยกตัวประกอบพหุนาม</h1>
+    <p class="sub">ปรับแต่งรูปแบบโจทย์ พื้นที่แสดงวิธีทำ </p>
+
+    <div class="field">
+      <label for="schoolName">ชื่อรายวิชา / หัวข้อย่อย</label>
+      <input id="schoolName" type="text" value="คณิตศาสตร์ • การแยกตัวประกอบของพหุนามดีกรีสอง" placeholder="ระบุชื่อรายวิชาหรือระดับชั้น">
+    </div>
+
+    <div class="field">
+      <label for="mode">รูปแบบการแยกตัวประกอบ</label>
+      <select id="mode">
+        <option value="common">1. การดึงตัวร่วม: ab + ac = a(b + c)</option>
+        <option value="quad_simple">2. พหุนามดีกรีสองรูป x² + bx + c</option>
+        <option value="quad_general">3. พหุนามดีกรีสองรูป ax² + bx + c (a ≠ 1)</option>
+        <option value="diff_squares">4. ผลต่างกำลังสอง: A² − B² = (A − B)(A + B)</option>
+        <option value="mixed" selected="">แบบผสมทุกรูปแบบ (แนะนำ)</option>
+      </select>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="count">จำนวนข้อ / แผ่น</label>
+        <input id="count" type="number" min="1" max="30" value="10">
+      </div>
+      <div class="field">
+        <label for="sheetCount">จำนวนชุด (แผ่น)</label>
+        <input id="sheetCount" type="number" min="1" max="30" value="1">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="maxNum">ขอบเขตตัวเลขสูงสุด</label>
+        <select id="maxNum">
+          <option value="6">ไม่เกิน 6</option>
+          <option value="9" selected="">ไม่เกิน 9</option>
+          <option value="12">ไม่เกิน 12</option>
+          <option value="15">ไม่เกิน 15</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="level">ระดับความยาก</label>
+        <select id="level">
+          <option value="easy">ง่าย</option>
+          <option value="medium" selected="">ปานกลาง</option>
+          <option value="hard">ยาก</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint" id="levelHint">ปานกลาง: ผสมเครื่องหมายบวกและลบ ครบทั้ง 4 รูปแบบ</div>
+
+    <div class="field">
+      <label for="layoutStyle">รูปแบบพื้นที่ตอบของนักเรียน</label>
+      <select id="layoutStyle">
+        <option value="compact" selected="">ช่องเติมคำตอบ (กะทัดรัด)</option>
+        <option value="work">มีบรรทัดแสดงวิธีทำ + ช่องตอบ</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>ธีมสีใบงาน</label>
+      <div class="theme-row">
+        <button type="button" data-t="1" class="theme-btn active"><span class="dot" style="background:#6366f1"></span>ม่วง</button>
+        <button type="button" data-t="2" class="theme-btn"><span class="dot" style="background:#0284c7"></span>ฟ้า</button>
+        <button type="button" data-t="3" class="theme-btn"><span class="dot" style="background:#059669"></span>เขียว</button>
+        <button type="button" data-t="4" class="theme-btn"><span class="dot" style="background:#ea580c"></span>ส้ม</button>
+        <button type="button" data-t="5" class="theme-btn"><span class="dot" style="background:#334155"></span>เทา</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn generate btn-full" id="new">⟳ สุ่มโจทย์ชุดใหม่</button>
+      <button type="button" class="btn answers btn-full" id="toggle">✓ แสดงเฉลย</button>
+      <button type="button" class="btn print" id="pdf">▣ พิมพ์ / PDF</button>
+      <button type="button" class="btn jpg" id="image">▧ บันทึก JPG</button>
+    </div>
+
+    <div class="note">
+      <strong>รูปแบบหลักที่ใช้:</strong><br>
+      • ดึงตัวร่วม: ab + ac = a(b + c)<br>
+      • ดีกรีสอง: x<sup>2</sup> + bx + c และ ax<sup>2</sup> + bx + c<br>
+      • ผลต่างกำลังสอง: A<sup>2</sup> − B<sup>2</sup> = (A − B)(A + B)
+    </div>
+  </aside>
+
+  <main class="preview">
+    <div class="preview-head">
+      <h2>📄 ตัวอย่างใบงานขนาด A4</h2>
+      <span class="preview-pill" id="total">1 แผ่น • 10 ข้อต่อแผ่น</span>
+    </div>
+    <div id="sheets">
+    <section class="sheet ">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">ใบงานคณิตศาสตร์</span>
+          <h1>เรื่อง การแยกตัวประกอบของพหุนาม</h1>
+          <p class="sheet-subtitle">คณิตศาสตร์ • การแยกตัวประกอบของพหุนามดีกรีสอง</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ 1 / 1</div>
+          <span class="level-badge">ระดับปานกลาง</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / 10</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงแยกตัวประกอบของพหุนามในแต่ละข้อต่อไปนี้ให้อยู่ในรูปการคูณของพหุนามที่มีดีกรีต่ำกว่า</span>
+      </div>
+
+      <div class="questions ">
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">1</span>
+              <span class="expr">3x<sup>2</sup> + 27x</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">2</span>
+              <span class="expr">4x<sup>2</sup> + 13x − 12</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">3</span>
+              <span class="expr">3x<sup>2</sup> − 13x + 12</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">4</span>
+              <span class="expr">16x<sup>2</sup> − 9</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">5</span>
+              <span class="expr">4x<sup>2</sup> + 16x</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">6</span>
+              <span class="expr">25x<sup>2</sup> − 1</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">7</span>
+              <span class="expr">x<sup>2</sup> + 4x − 45</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">8</span>
+              <span class="expr">x<sup>2</sup> − 2x − 3</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">9</span>
+              <span class="expr">x<sup>2</sup> + x − 30</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+          <div class="q">
+            <div class="q-top">
+              <span class="num">10</span>
+              <span class="expr">4x<sup>2</sup> − 28x</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line"></div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">ตอบ</span>
+              <span class="blank"></span>
+            </div>
+          </div>
+        
+      </div>
+
+      <footer class="sheet-footer">
+        <span>ครูศุภชัย  เรืองเดช</span>
+        <span class="formula-hint"> โรงเรียนพนมศึกษา </span>
+      </footer>
+    </section>
+  </div>
+  </main>
+</div>
+
+<div class="saving" id="saving">กำลังสร้างไฟล์ภาพความละเอียดสูง กรุณารอสักครู่…</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let worksheets = [], answersVisible = false;
+
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const gcd = (a, b) => {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b) { [a, b] = [b, a % b]; }
+  return a || 1;
+};
+
+// จัดรูปพหุนาม ax^2 + bx + c ให้อ่านง่ายตามหลักคณิตศาสตร์
+function formatPoly(a, b, c) {
+  let parts = [];
+  if (a !== 0) {
+    if (a === 1) parts.push("x<sup>2</sup>");
+    else if (a === -1) parts.push("−x<sup>2</sup>");
+    else parts.push(`${a}x<sup>2</sup>`);
+  }
+  if (b !== 0) {
+    const absB = Math.abs(b);
+    const term = absB === 1 ? "x" : `${absB}x`;
+    if (parts.length === 0) parts.push(b < 0 ? `−${term}` : term);
+    else parts.push(b < 0 ? `− ${term}` : `+ ${term}`);
+  }
+  if (c !== 0) {
+    const absC = Math.abs(c);
+    if (parts.length === 0) parts.push(c < 0 ? `−${absC}` : `${absC}`);
+    else parts.push(c < 0 ? `− ${absC}` : `+ ${absC}`);
+  }
+  return parts.length ? parts.join(" ") : "0";
+}
+
+// จัดรูปวงเล็บ (px + q)
+function formatLinear(p, q) {
+  const xPart = p === 1 ? "x" : p === -1 ? "−x" : `${p}x`;
+  if (q === 0) return xPart;
+  const sign = q > 0 ? "+" : "−";
+  return `(${xPart} ${sign} ${Math.abs(q)})`;
+}
+
+function makeQuestion(kind, level, maxNum) {
+  const cap = level === "easy" ? Math.min(maxNum, 6) : level === "medium" ? Math.min(maxNum, 10) : maxNum;
+
+  // 1. การดึงตัวร่วม: ab + ac = a(b + c)
+  if (kind === "common") {
+    const k = rand(2, cap);
+    let p = rand(1, Math.min(5, cap));
+    let q = rand(1, cap);
+    const g = gcd(p, q);
+    p /= g;
+    q /= g;
+
+    const sign = level === "easy" ? 1 : (rand(0, 1) === 0 ? 1 : -1);
+    const signedQ = sign * q;
+    const expr = formatPoly(k * p, k * signedQ, 0);
+    const ans = `${k}x${formatLinear(p, signedQ)}`;
+    const explanation = `ดึงตัวร่วม ${k}x ออก จะได้ ${k}x(${p === 1 ? "" : p}x ${signedQ > 0 ? "+" : "−"} ${Math.abs(signedQ)})`;
+    return { expr, ans, explanation };
+  }
+
+  // 2. พหุนามดีกรีสองรูป x^2 + bx + c = (x + m)(x + n)
+  if (kind === "quad_simple") {
+    let m = rand(1, cap);
+    let n = rand(1, cap);
+    if (level === "easy") {
+      // เน้นบวกทั้งคู่ หรือลบง่ายๆ
+      if (rand(0, 2) === 0) { m = -m; n = -n; }
+    } else if (level === "medium") {
+      if (rand(0, 1) === 0) m = -m;
+      if (rand(0, 1) === 0) n = -n;
+    } else {
+      // ยาก: เน้นเครื่องหมายต่างกัน และหลีกเลี่ยง m + n = 0 (ซึ่งซ้ำกับผลต่างกำลังสอง)
+      m = rand(0, 1) === 0 ? m : -m;
+      n = rand(0, 1) === 0 ? n : -n;
+      if (m + n === 0) n += (n > 0 ? 1 : -1);
+    }
+
+    const b = m + n;
+    const c = m * n;
+    const expr = formatPoly(1, b, c);
+    const ans = m === n ? `${formatLinear(1, m)}<sup>2</sup>` : `${formatLinear(1, m)}${formatLinear(1, n)}`;
+    const explanation = `หาสองจำนวนที่คูณกันได้ ${c} และบวกกันได้ ${b} คือ ${m} และ ${n}`;
+    return { expr, ans, explanation };
+  }
+
+  // 3. พหุนามดีกรีสองรูป ax^2 + bx + c (a != 1)
+  if (kind === "quad_general") {
+    const p = rand(2, level === "easy" ? 3 : Math.min(5, cap));
+    const r = level === "hard" ? rand(2, 3) : 1;
+    let q = rand(1, Math.min(6, cap));
+    let s = rand(1, Math.min(6, cap));
+
+    // ให้แต่ละวงเล็บไม่มีตัวร่วมซ่อนอยู่
+    while (gcd(p, q) > 1) q = rand(1, Math.min(7, cap));
+    while (gcd(r, s) > 1) s = rand(1, Math.min(7, cap));
+
+    if (level !== "easy") {
+      if (rand(0, 1) === 0) q = -q;
+      if (rand(0, 1) === 0) s = -s;
+    }
+
+    const a = p * r;
+    const b = p * s + q * r;
+    const c = q * s;
+    const expr = formatPoly(a, b, c);
+    const ans = (p === r && q === s)
+      ? `${formatLinear(p, q)}<sup>2</sup>`
+      : `${formatLinear(p, q)}${formatLinear(r, s)}`;
+    const explanation = `แยกเป็น ${formatLinear(p, q)}${formatLinear(r, s)} เช็กพจน์กลาง: (${q}×${r}x) + (${p}x×${s}) = ${b}x`;
+    return { expr, ans, explanation };
+  }
+
+  // 4. ผลต่างกำลังสอง: A^2 - B^2 = (A - B)(A + B)
+  if (kind === "diff_squares") {
+    const useCoeffA = level === "hard" || (level === "medium" && rand(0, 1) === 0);
+    const p = useCoeffA ? rand(2, Math.min(5, cap)) : 1;
+    let q = rand(1, cap);
+    while (gcd(p, q) > 1) q = rand(1, cap);
+
+    const a = p * p;
+    const c = -(q * q);
+    const expr = formatPoly(a, 0, c);
+    const termA = p === 1 ? "x" : `${p}x`;
+    const ans = `(${termA} − ${q})(${termA} + ${q})`;
+    const explanation = `จัดรูป (${termA})<sup>2</sup> − ${q}<sup>2</sup> ใช้สูตร A<sup>2</sup> − B<sup>2</sup> = (A − B)(A + B)`;
+    return { expr, ans, explanation };
+  }
+
+  return makeQuestion("quad_simple", level, maxNum);
+}
+
+function generate() {
+  const count = Math.max(1, Math.min(30, Number($("count").value) || 10));
+  $("count").value = count;
+  const sheetCount = Math.max(1, Math.min(30, Number($("sheetCount").value) || 1));
+  $("sheetCount").value = sheetCount;
+
+  const maxNum = Number($("maxNum").value);
+  const level = $("level").value;
+  const mode = $("mode").value;
+
+  const allKinds = ["common", "quad_simple", "quad_general", "diff_squares"];
+  const kinds = mode === "mixed" ? allKinds : [mode];
+
+  const globallySeen = new Set();
+  worksheets = [];
+
+  for (let page = 0; page < sheetCount; page++) {
+    const items = [], seen = new Set();
+    let tries = 0;
+    while (items.length < count && tries < count * sheetCount * 160) {
+      tries++;
+      const kind = mode === "mixed" ? kinds[items.length % kinds.length] : kinds[0];
+      const q = makeQuestion(kind, level, maxNum);
+      const key = q.expr.replace(/<[^>]*>/g, "");
+      if (!seen.has(key) && !globallySeen.has(key)) {
+        seen.add(key);
+        globallySeen.add(key);
+        items.push(q);
+      }
+    }
+    let fallback = 0;
+    while (items.length < count && fallback < count * 120) {
+      fallback++;
+      const q = makeQuestion(kinds[rand(0, kinds.length - 1)], level, maxNum);
+      const key = q.expr.replace(/<[^>]*>/g, "");
+      if (!seen.has(key)) {
+        seen.add(key);
+        items.push(q);
+      }
+    }
+    // สลับลำดับข้อในแบบผสมไม่ให้เรียงแพทเทิร์นตายตัวเกินไป
+    if (mode === "mixed") {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = rand(0, i);
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+    }
+    worksheets.push(items);
+  }
+  render();
+}
+
+function render() {
+  const levelNames = { easy: "ระดับง่าย", medium: "ระดับปานกลาง", hard: "ระดับท้าทาย" };
+  const levelText = levelNames[$("level").value];
+  const isWorkMode = $("layoutStyle").value === "work";
+  const subtitle = $("schoolName").value.trim() || "คณิตศาสตร์ • การแยกตัวประกอบของพหุนามดีกรีสอง";
+
+  $("total").textContent = `${worksheets.length} แผ่น • ${$("count").value || 10} ข้อต่อแผ่น`;
+
+  $("sheets").innerHTML = worksheets.map((items, page) => `
+    <section class="sheet ${answersVisible ? "show-answers" : ""}">
+      <header class="sheet-banner">
+        <div class="banner-left">
+          <span class="subject-tag">ใบงานคณิตศาสตร์</span>
+          <h1>เรื่อง การแยกตัวประกอบของพหุนาม</h1>
+          <p class="sheet-subtitle">${escapeHtml(subtitle)}</p>
+        </div>
+        <div class="banner-right">
+          <div class="set-badge">ชุดที่ ${page + 1} / ${worksheets.length}</div>
+          <span class="level-badge">${levelText}</span>
+        </div>
+      </header>
+
+      <div class="student-bar">
+        <div class="info-box"><strong>ชื่อ–สกุล</strong><span class="dotted-line"></span></div>
+        <div class="info-box"><strong>ชั้น</strong><span class="dotted-line"></span><strong>เลขที่</strong><span class="dotted-line"></span></div>
+        <div class="info-box score-box">คะแนน ............ / ${items.length}</div>
+      </div>
+
+      <div class="instruction">
+        <span class="instruction-icon">✎</span>
+        <span><strong>คำชี้แจง:</strong> จงแยกตัวประกอบของพหุนามในแต่ละข้อต่อไปนี้ให้อยู่ในรูปการคูณของพหุนามที่มีดีกรีต่ำกว่า</span>
+      </div>
+
+      <div class="questions ${isWorkMode ? "work-mode" : ""}">
+        ${items.map((q, i) => `
+          <div class="q">
+            <div class="q-top">
+              <span class="num">${i + 1}</span>
+              <span class="expr">${q.expr}</span>
+            </div>
+            <div class="work-lines">
+              <div class="work-line">${answersVisible ? "แนวคิด: " + q.explanation : ""}</div>
+            </div>
+            <div class="q-bottom">
+              <span class="ans-label">${answersVisible ? "เฉลย =" : "ตอบ"}</span>
+              <span class="blank">${answersVisible ? q.ans : ""}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <footer class="sheet-footer">
+        <span>ครูศุภชัย  เรืองเดช</span>
+        <span class="formula-hint"> โรงเรียนพนมศึกษา </span>
+      </footer>
+    </section>
+  `).join("");
+
+  $("toggle").textContent = answersVisible ? "✕ ซ่อนเฉลย" : "✓ แสดงเฉลย";
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+$("new").addEventListener("click", generate);
+$("toggle").addEventListener("click", () => { answersVisible = !answersVisible; render(); });
+$("pdf").addEventListener("click", () => window.print());
+
+$("image").addEventListener("click", async () => {
+  const overlay = $("saving");
+  overlay.style.display = "flex";
+  try {
+    await document.fonts.ready;
+    const sheets = document.querySelectorAll(".sheet");
+    for (let i = 0; i < sheets.length; i++) {
+      const canvas = await html2canvas(sheets[i], { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/jpeg", 0.96);
+      a.download = `${answersVisible ? "เฉลย" : "ใบงาน"}-การแยกตัวประกอบพหุนาม-ชุดที่-${i + 1}.jpg`;
+      a.click();
+      await new Promise(r => setTimeout(r, 250));
+    }
+  } catch (e) {
+    alert("ไม่สามารถสร้างไฟล์ JPG ได้ กรุณาลองใหม่");
+    console.error(e);
+  } finally {
+    overlay.style.display = "none";
+  }
+});
+
+["mode", "count", "sheetCount", "maxNum", "level"].forEach(id => $(id).addEventListener("change", generate));
+["layoutStyle", "schoolName"].forEach(id => $(id).addEventListener("input", render));
+
+$("level").addEventListener("change", () => {
+  $("levelHint").textContent = {
+    easy: "ง่าย: ตัวเลขไม่ใหญ่ เน้นพจน์บวกและสัมประสิทธิ์ไม่ซับซ้อน",
+    medium: "ปานกลาง: ผสมเครื่องหมายบวกและลบ ครบทั้ง 4 รูปแบบ",
+    hard: "ยาก: ตัวเลขมากขึ้น มีสัมประสิทธิ์หน้า x² และเครื่องหมายสลับซับซ้อน"
+  }[$("level").value];
+});
+
+document.querySelectorAll("[data-t]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.body.dataset.theme = btn.dataset.t;
+    document.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("active", x === btn));
+  });
+});
+
+generate();
+</script>
+
+
+</body></html>
